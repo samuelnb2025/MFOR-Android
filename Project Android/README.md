@@ -7,12 +7,12 @@ não exigem um target separado.
 ## Estado do port
 
 Este projeto implementa a interface inicial e a seleção local de um arquivo de
-ROM. **Ainda não gera seeds nem patches.** O repositório fornecido contém
-`MFOR.exe` e uma extração do PyInstaller, incluindo bytecode `.pyc` dos módulos
-do randomizador, mas não os arquivos-fonte Python originais (`.py`). O
-executável Windows, o bytecode Python e `flips/flips-linux` não podem ser
-usados diretamente como motor Android. O botão Gerar explica essa limitação e
-não cria arquivos de saída fictícios.
+ROM. **Ainda não gera seeds nem patches.** O repositório contém uma
+decompilação de `MFOR.py`, mas ela está incompleta e não compila. O launcher
+também depende de `Randomizer`, `GUI` e módulos `Fusion_*` que só estão
+disponíveis como bytecode `.pyc`. O executável Windows, esse bytecode e
+`flips/flips-linux` não podem ser usados diretamente como motor Android. O
+botão Gerar explica essa limitação e não cria arquivos de saída fictícios.
 
 O próximo passo do port é reimplementar/adaptar o motor do randomizador e o
 tratamento de patches para Android, com testes que comparem resultados com

@@ -1,0 +1,137 @@
+v2024.02.10
+* Version numbering has changed. Version numbers now follow the format of YYYY.MM.DD
+* New feature: Tube shuffle. The connections between sectors will be shuffled. This can be toggled independently of Sector shuffle.
+* New feature: Palette shuffle. Color values will be randomly changed in a way that (mostly) ensures that colors still look decent.
+* Major change: Sector 5 will now stay broken if you enter the broken state early. Additionally, if you collect equipment to break the sector from within Sector 5, it will stay unbroken until you leave and re-enter the area. There is a visible/audible trigger for the state change.
+* Fixed a major bug with item placement wherein progression items would NEVER be placed on bosses.
+* Credits now show item locations as descriptive locations rather than X/Y positions. Location names are subject to change (for now).
+* The door trigger for the SA-X fight has been extended to cover the door to the Data room.
+  Due to the above change, Speed Booster can now trigger the SA-X fight.
+* Major performance boost in the way the movement of Wave beam is calculated. Wave beam code is now ~70% faster, resulting in much less lag in rooms with lots of things going on.
+* The camera now correctly follows Samus when she enters rooms in ways that are not normally accessible in vanilla. (E.G. using Wave beam to get to Charge Core-X in reverse)
+* BOX 1 and Mega Core-X will now correctly spawn whenever you can fire missiles, based on the missile launcher setting of the seed.
+* BOX 1 and Mega Core-X will now correctly set the boss music only when they're actually spawning.
+* Various enemy states throughout the station have been modified to make enemy state changes more cohesive between rooms.
+* The three Barrier enemies that directly block doors have been removed in preparation for random start locations (coming soon)
+* Fixed a music bug with major item collection which would cause specific item locations to play the wrong music track upon collecting it.
+* Fixed various incorrect room effects throughout the Main Deck and Sector 3.
+* A shot block in Crumble City has been changed to a crumble block in order to prevent a possible softlock without Bombs.
+* Item collection counts on the pause screen are now accurate to the actual count of tanks in the seed
+* The in-game timer is now much more accurate to real-world time. In-game time does not count on the pause screen or Navigation messages, but does count when item messages are on screen and during door transitions. This does not affect the escape timer.
+* Location weighting has been substantially changed. Newly opened item locations are far more likely to yield progression, leading to more interesting seed routing. Bosses are also weighted to be more likely to yield progression once they're reachable.
+* Damage Runs have been renamed to Hazard Runs. The name change has no logical difference.
+* Changes to terminal-based seed generation: the option names have been modified. Pass the -h argument to see the full list of options.
+  The -nogui option has been removed. If a -file option is passed, terminal generation will occur. Otherwise, the GUI will be launched.
+* All logic settings in the terminal can now take r as an option to choose a random value. Coming soon to the GUI.
+* Fixed a bug with terminal generation which prevented using file paths with spaces in their names.
+* GPL license was removed for now, due to the fact that I'm not actually adhering to the requirements of the licensing.
+
+v0.11.5 - 4/16/2022
+* Program settings file changed to JSON file due to updates to PySimpleGUI.
+* "Limited major items" renamed back to Major/minor item split (sorry!)
+* New option: Hide item graphics. This makes all items, not just Majors, appear as ? tanks.
+* Multi-seed generation added to the GUI.
+* Item percentage recalculated - all Major items (including locks) now count towards your collection total.
+* Item locations added to credits! Friendly names for the item locations will be added in the next update.
+* The Zoro cocoon in Sector 2 no longer blocks the door in the climb room. Logic now accounts for this.
+* The Hornoads underneath Charge Core-X now spawn in, making the ceiling Speed Booster item easier to obtain.
+* Massive improvement to seed generation speed. On my PC, seeds generate on average in under 30 seconds.
+* Lots of various code cleanup.
+* Added Major/minor locations to the external maps (blue circles).
+* Fixed an inconsistency with seed values between GUI and -no-gui seed generation.
+* Sector Shuffle! Sectors can be randomly arranged in their connections to the Main Deck and to each other.
+* Fixed a bug with item placement where some item locations may have been mistakenly considered unobtainable.
+* Fixed a bug where some major items could potentially never be placed.
+
+v0.10.10 - 1/30/2022
+* Implemented debug building to facilitate quick testing of actual game code changes.
+* Flips should no longer load offscreen when it is launched outside of MFOR.
+* Fixed the Operations Deck room post SA-X fight.
+* Fixed logic bugs with BOX 1 and Zazabi.
+* Fixed a logic bug with Ripper Tower that could make the item potentially unobtainable.
+* Fixed a logic bug with the Space Tube that could put logical Power Bombs in the BOX 2 area.
+* Fixed a logic bug with Pillar Highway that could make the item potentially unobtainable.
+* Added level 3 Shinespark logic to another Atmospheric Stabilizer
+* Changes to seed generation:
+  Seeds should now generate somewhat faster (~30% faster on average in testing).
+  Boss locations have slightly higher weighting in full randomization seeds.
+  Full randomization is now the default - Major/Minor is now Limited major item locations.
+* Samus' epilog is now skipped.
+* Fixed mistaken triggers for dim lighting on the Main Deck, and the Main Elevator shake.
+* Varia and Gravity Suits have split functions:
+  Suits will now give you additive damage reduction instead of Gravity giving full reduction.
+  Varia is now required for protection from heat and cold damage.
+  Gravity will allow free movement in liquids, even when they damage you.
+* As a result of the above, Sector 5 will now flood with any of the following sets of items:
+  Varia Suit + Wave Beam + Hi-Jump + Yellow Doors
+  Varia Suit + Gravity Suit + Speed Booster
+  Gravity Suit + Speed Booster + Red Doors
+* Main missile data is now properly separated from other missile types. This means:
+  Picking up Missile data will add 10 damage to your missiles.
+  All other missile types now have 10 less damage without Missile data.
+  The missile category will not show up on the subscreen until you get Missile data.
+  Any missile type is sufficient to trigger the SA-X fight when Main Data required is off.
+* Missile travel speeds/firing rates now properly stack based on how many upgrades you have.
+* New settings/logic option: Enable Power Bombs without Bombs.
+  Note: Power Bombs will not show up on the subscreen without Bombs.
+* Gravity fixes to Nightmare:
+  All missile types now drop to the ground during Nightmare phase 2.
+  Gravity Suit is no longer affected by the gravity during Nightmare phase 2.
+* Solo Wave Beam now fires projectiles in alternating patterns (works somewhat better).
+* All applicable bosses now have logical Missile requirements. This means:
+  Logic can expect you to beat a boss without Charge Beam.
+  Extra missile tanks will be placed depending on the difficulty level (higher = fewer).
+  Difficulty level 0 does not use this logic and still requires Charge for bosses.
+* CMD flags re-added. See the readme for usage.
+
+v0.9.7 - 9/26/2021
+* Hotfix for one more seed generation issue (sorry)
+* Fixed a logic bug with Bomb item placement.
+* Added version number to spoiler logs and rearranged content to match the GUI layout.
+
+v0.9.6 - 9/25/2021
+* Hotfix release for multiple seed generation issues from the previous release.
+* Improved visualiztion of successful/unsuccessful seed generation.
+* ~30 new hash words added to the dictionary.
+* Added "pretty printing" to spoiler logs.
+
+v0.9.5 - 9/20/2021
+* Downgrade to Python 3.8.10 to allow for Windows 7 support.
+* GUI implemented! Thanks to @Mhatah4895 for assistance with PySimpleGUI
+* BOX 1 debris no longer blocks beams during the fight. Props to somerando for the fix!
+* "Varia Core-X" correctly renamed "Mega Core-X" internally (this will be seen in spoiler logs).
+* Fixed logic bugs in all boss rooms. This was most obviously present in seeds where progression was under BOX 1 with no way out.
+* Missiles and Power Bombs no longer display on the HUD when they can't be used.
+* You can now generate seeds where Ice, Super, and Diffusion Missiles enable the Missile launcher! Tanks still do not enable it.
+* Ridley no longer requires Plasma Beam on Difficulty 5. He still requires Charge Beam on all difficulties.
+* Temporary fix: Power Bombs can no longer spawn at S0-0E-07 in order to prevent getting stuck in the Power Bomb barrier.
+* Fixed a bug with race seed generation.
+* More file integrity checks added.
+* Fixed numerous logic bugs with damage runs.
+* Various logic bug fixes in random rooms all across the ship. Impossible seeds should be less likely.
+* The Lava Lake item in S1 now requires damage runs to be enabled to put it into logic without Space Jump or Gravity Suit.
+* Shinesparking into the barrier in S6 is now a difficulty 1 logic trick.
+
+Seeds genned after 6/1/2021 (Pre-release test seeds):
+* Option to auto-create BPS patches added to the generator. Adding -patch will create a BPS patch for easy seed sharing.
+* Modified Screw Attack to allow breaking blocks directly above Samus. Bombs are potentially unnecessary to beat the game.
+* New item placement algorithm, still a WIP. Accessible E-tanks early on should be much more likely, though seeds are still too likely to be front-loaded.
+* Sector 5 state change implemented. Sector 5 will now flood under the following conditions:
+  Both Wave Beam and Hi-Jump Boots acquired, and Yellow doors unlocked OR
+  Both Speed Booster and Gravity Suit acquired
+  These conditions ensure that the lower portion of Sector 5 is still accessible even after being flooded.
+* The Sector 5 data room now works even in the broken room state. The data room still yields only one item. Be careful of softlocking without Wave Beam and Yellow doors unlocked.
+* Fixed many logic bugs:
+  All types of Missile upgrades were considered logical without main Missiles, even when settings required mains.
+  Power Bombs did not require Morph Ball or Bombs to be logical, even when settings required Bombs.
+  Areas in Sector 4 which required lowered water did not check that the player could actually get to the water pump.
+  The water tank in Serris' room was mistakenly considered logical with Space Jump, not specifically Hi-Jump Boots.
+  Additional item logic for killing enemies to proceed in some rooms in Sectors 1-3.
+* Separated security levels added! The generator is now capable of making seeds where higher security levels DO NOT unlock lower security levels. Default behavior is vanilla behavior: highest level unlocks everything lower.
+* Ice Beam bonus damage removed. Ice Beam is now moderately more usable as a _freezing_ weapon.
+* Cutscenes removed.
+* Starting maps fixed.
+* Shinesparking into a major item tank no longer gets "stuck" playing the shinesparking sound effect.
+* Base game checksum implemented.
+* Music is fixed! Now you'll actually hear something other than the pre-boss music over and over again!
+* Fixed the layering bug in Yakuza's room.
